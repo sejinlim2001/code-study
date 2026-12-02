@@ -224,7 +224,7 @@ const isDev = import.meta.env.DEV
 // AI 설정 상태 (Groq 기본, 로컬에서만 Ollama 선택 가능)
 const aiProvider = ref('groq')
 const groqApiKey = ref(localStorage.getItem('groq-api-key') || '')
-const groqModel = ref('qwen/qwen3.8-27b')
+const groqModel = ref('openai/gpt-oss-120b')
 const ollamaModel = ref('qwen2.5-coder:7b')
 const isVerifying = ref(false)
 const aiError = ref('')
@@ -303,7 +303,8 @@ ${noteInput.value}
         body: JSON.stringify({
           model: groqModel.value,
           messages: [{ role: 'user', content: prompt }],
-          temperature: 0.3
+          temperature: 0.3,
+          max_tokens: 800 // 1,000 미만으로 제한하여 OTPM 에러 방지
         })
       })
       if (!res.ok) {
